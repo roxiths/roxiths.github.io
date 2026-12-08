@@ -103,52 +103,49 @@
 @media(max-width:760px){.project-image{aspect-ratio:16/8.5;margin-bottom:14px}.project-card{padding:18px}.project-card h3{font-size:17px}.project-card p{font-size:13px}}
 
 
-/* Mini robot guide */
-#robotCompanion{position:fixed;left:0;top:0;width:142px;height:154px;z-index:45;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform;transform:translate3d(calc(100vw - 166px),68vh,0);transition:opacity .38s ease,transform .72s cubic-bezier(.18,.84,.24,1);filter:drop-shadow(0 10px 15px rgba(39,60,36,.18));outline:none;isolation:isolate}
+
+/* Roxi — polished 3D robot companion */
+#robotCompanion{position:fixed;left:0;top:0;width:136px;height:203px;z-index:45;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform;transform:translate3d(calc(100vw - 158px),68vh,0);transition:opacity .4s ease,transform .78s cubic-bezier(.18,.84,.24,1);filter:drop-shadow(0 13px 18px rgba(39,60,36,.22));outline:none;isolation:isolate}
 #robotCompanion.is-visible{opacity:1}
-#robotCompanion:focus-visible{filter:drop-shadow(0 0 5px #89aa78) drop-shadow(0 10px 15px rgba(39,60,36,.2))}
-#robotCompanion .robot-art{position:relative;z-index:1;display:block;width:100%;height:100%;overflow:visible;animation:robotFloat 3.3s ease-in-out infinite;transform-origin:50% 72%}
-#robotCompanion .robot-head{transform-origin:90px 75px;animation:robotHeadLook 5s ease-in-out infinite}
-#robotCompanion .robot-arm-left{transform-origin:48px 111px;animation:robotArmLeft 4.8s ease-in-out infinite}
-#robotCompanion .robot-arm-right{transform-origin:132px 111px;animation:robotArmRight 4.8s ease-in-out infinite}
-#robotCompanion .robot-antenna{transform-origin:90px 25px;animation:robotAntenna 2.8s ease-in-out infinite}
-#robotCompanion .robot-eyes{transform-origin:90px 72px;animation:robotBlink 4.2s ease-in-out infinite}
-#robotCompanion .robot-bubble{position:absolute;right:78%;top:4px;width:max-content;min-width:172px;max-width:220px;padding:11px 13px;border:1px solid #d7dfce;border-radius:15px 15px 5px 15px;background:rgba(255,255,250,.97);color:#263b2b;font:600 11px/1.48 'DM Sans',sans-serif;box-shadow:0 10px 24px rgba(38,59,43,.13);opacity:0;transform:translateY(7px) scale(.96);transform-origin:bottom right;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
+#robotCompanion:focus-visible{filter:drop-shadow(0 0 6px #9ec67f) drop-shadow(0 13px 18px rgba(39,60,36,.22))}
+#robotCompanion:before{content:"";position:absolute;z-index:-2;left:12%;right:12%;top:20%;bottom:4%;border-radius:50%;background:radial-gradient(ellipse,rgba(167,208,125,.33),rgba(167,208,125,.12) 48%,transparent 73%);filter:blur(11px);animation:roxiAura 3.6s ease-in-out infinite}
+#robotCompanion:after{content:"";position:absolute;z-index:-1;left:8%;right:8%;bottom:8%;height:24px;border:1px solid rgba(174,214,111,.7);border-radius:50%;box-shadow:0 0 12px rgba(166,221,92,.65),inset 0 0 7px rgba(166,221,92,.3);transform:perspective(60px) rotateX(58deg);animation:roxiRing 2.8s ease-in-out infinite}
+#robotCompanion .robot-art{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;overflow:visible;animation:roxiFloat 3.3s ease-in-out infinite;transform-origin:50% 72%;filter:drop-shadow(0 7px 8px rgba(43,61,37,.13))}
+#robotCompanion .robot-bubble{position:absolute;right:78%;top:5px;width:max-content;min-width:174px;max-width:225px;padding:11px 13px;border:1px solid #d7dfce;border-radius:15px 15px 5px 15px;background:rgba(255,255,250,.97);color:#263b2b;font:600 11px/1.48 'DM Sans',sans-serif;box-shadow:0 10px 24px rgba(38,59,43,.15);opacity:0;transform:translateY(7px) scale(.96);transform-origin:bottom right;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 #robotCompanion .robot-bubble.show{opacity:1;transform:translateY(0) scale(1)}
-#robotCompanion .robot-spark{position:absolute;z-index:2;opacity:0;pointer-events:none;color:#a2bd78;text-shadow:0 1px 8px rgba(181,156,85,.45)}
-#robotCompanion .spark-one{right:8px;top:14px;font-size:20px}
-#robotCompanion .spark-two{left:4px;top:49px;font-size:15px}
-#robotCompanion .spark-three{right:14px;bottom:13px;font-size:25px}
-#robotCompanion.is-curious .robot-art{animation:robotCurious .78s ease-in-out}
-#robotCompanion.is-curious .robot-head{animation:robotHeadNod .78s ease-in-out}
-#robotCompanion.is-happy .robot-art{animation:robotCheer .9s cubic-bezier(.2,.9,.25,1)}
-#robotCompanion.is-happy .robot-arm-right{animation:robotWave .9s ease-in-out}
-#robotCompanion.is-happy .robot-spark{animation:robotSpark .9s ease-out}
+#robotCompanion .robot-spark{position:absolute;z-index:2;opacity:0;pointer-events:none;color:#a2bd78;text-shadow:0 1px 9px rgba(181,220,113,.6)}
+#robotCompanion .spark-one{right:7px;top:22px;font-size:20px}
+#robotCompanion .spark-two{left:2px;top:63px;font-size:15px}
+#robotCompanion .spark-three{right:12px;bottom:20px;font-size:25px}
+#robotCompanion.is-curious .robot-art{animation:roxiCurious .75s ease-in-out}
+#robotCompanion.is-curious:before{animation:roxiAuraBright .9s ease-in-out}
+#robotCompanion.is-happy .robot-art{animation:roxiCheer .9s cubic-bezier(.2,.9,.25,1)}
+#robotCompanion.is-happy .robot-spark{animation:roxiSpark .9s ease-out}
 #robotCompanion.is-happy .spark-two{animation-delay:.1s}
 #robotCompanion.is-happy .spark-three{animation-delay:.18s}
-#robotCompanion.is-talking .robot-head{animation:robotTalk .55s ease-in-out 2}
-#robotCompanion.mobile-mode{position:fixed;left:auto!important;top:auto!important;right:10px;bottom:82px;transform:none!important;width:100px;height:108px}
-#robotCompanion.mobile-mode .robot-bubble{right:76%;top:-4px;min-width:150px;max-width:min(205px,64vw);font-size:10px}
+#robotCompanion.is-talking .robot-art{animation:roxiTalk .6s ease-in-out 2}
+#robotCompanion.mobile-mode{position:fixed;left:auto!important;top:auto!important;right:9px;bottom:78px;transform:none!important;width:82px;height:122px}
+#robotCompanion.mobile-mode .robot-bubble{right:76%;top:0;min-width:155px;max-width:min(205px,64vw);font-size:10px}
+#robotCompanion.mobile-mode:after{left:18%;right:18%;bottom:4%;height:16px}
 :root[data-theme="dark"] #robotCompanion .robot-bubble{background:rgba(31,42,33,.97);color:#edf1eb;border-color:#52664f}
-@keyframes robotFloat{0%,100%{transform:translateY(0) rotate(1deg)}30%{transform:translateY(-8px) rotate(-2deg)}68%{transform:translateY(-3px) rotate(1.5deg)}}
-@keyframes robotHeadLook{0%,100%{transform:rotate(0)}32%{transform:rotate(-3deg)}68%{transform:rotate(3deg)}}
-@keyframes robotHeadNod{0%,100%{transform:rotate(0)}30%{transform:rotate(-8deg)}65%{transform:rotate(5deg)}}
-@keyframes robotArmLeft{0%,84%,100%{transform:rotate(0)}90%{transform:rotate(-11deg)}95%{transform:rotate(5deg)}}
-@keyframes robotArmRight{0%,84%,100%{transform:rotate(0)}90%{transform:rotate(11deg)}95%{transform:rotate(-5deg)}}
-@keyframes robotAntenna{0%,100%{transform:rotate(0)}45%{transform:rotate(-8deg)}70%{transform:rotate(5deg)}}
-@keyframes robotBlink{0%,42%,47%,100%{transform:scaleY(1)}44%,45%{transform:scaleY(.12)}}
-@keyframes robotCurious{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-10px) rotate(-6deg) scale(1.06)}62%{transform:translateY(1px) rotate(4deg) scale(.99)}}
-@keyframes robotCheer{0%,100%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(-15px) rotate(-8deg) scale(1.08)}45%{transform:translateY(-3px) rotate(6deg) scale(1.02)}70%{transform:translateY(-9px) rotate(-3deg) scale(1.05)}}
-@keyframes robotWave{0%,100%{transform:rotate(0)}24%{transform:rotate(-42deg)}48%{transform:rotate(24deg)}72%{transform:rotate(-34deg)}}
-@keyframes robotTalk{0%,100%{transform:rotate(0)}50%{transform:rotate(-2deg)}}
-@keyframes robotSpark{0%{opacity:0;transform:scale(.2) translateY(5px) rotate(-30deg)}35%{opacity:1;transform:scale(1.25) translateY(-3px) rotate(13deg)}100%{opacity:0;transform:scale(.65) translateY(-14px) rotate(35deg)}}
+@keyframes roxiFloat{0%,100%{transform:translateY(0) rotate(1deg)}28%{transform:translateY(-8px) rotate(-1.7deg)}64%{transform:translateY(-3px) rotate(1.2deg)}}
+@keyframes roxiAura{0%,100%{opacity:.56;transform:scale(.94)}50%{opacity:1;transform:scale(1.09)}}
+@keyframes roxiAuraBright{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.22)}}
+@keyframes roxiRing{0%,100%{opacity:.55;transform:perspective(60px) rotateX(58deg) scaleX(.9)}50%{opacity:1;transform:perspective(60px) rotateX(58deg) scaleX(1.1)}}
+@keyframes roxiCurious{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-10px) rotate(-5deg) scale(1.055)}64%{transform:translateY(1px) rotate(3deg) scale(.99)}}
+@keyframes roxiCheer{0%,100%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(-15px) rotate(-7deg) scale(1.07)}47%{transform:translateY(-3px) rotate(5deg) scale(1.02)}72%{transform:translateY(-9px) rotate(-3deg) scale(1.05)}}
+@keyframes roxiTalk{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-1deg)}}
+@keyframes roxiSpark{0%{opacity:0;transform:scale(.2) translateY(5px) rotate(-30deg)}35%{opacity:1;transform:scale(1.25) translateY(-3px) rotate(13deg)}100%{opacity:0;transform:scale(.65) translateY(-14px) rotate(35deg)}}
 @media(max-width:760px){
-  #robotCompanion{width:100px;height:108px}
-  #robotCompanion.mobile-mode{right:10px;bottom:82px;width:100px;height:108px}
+  #robotCompanion{width:82px;height:122px}
+  #robotCompanion.mobile-mode{right:9px;bottom:78px;width:82px;height:122px}
 }
-@media(max-width:380px){#robotCompanion.mobile-mode{right:7px;bottom:78px;width:90px;height:98px}}
+@media(max-width:380px){
+  #robotCompanion.mobile-mode{right:7px;bottom:74px;width:72px;height:108px}
+  #robotCompanion.mobile-mode .robot-bubble{min-width:145px;max-width:60vw}
+}
 @media(prefers-reduced-motion:reduce){
-  #robotCompanion .robot-art,#robotCompanion .robot-head,#robotCompanion .robot-arm-left,#robotCompanion .robot-arm-right,#robotCompanion .robot-antenna,#robotCompanion .robot-eyes{animation:none!important}
+  #robotCompanion .robot-art,#robotCompanion:before,#robotCompanion:after{animation:none!important}
   #robotCompanion .robot-bubble{transition:none}
 }
 
@@ -212,94 +209,7 @@
   <span class="robot-spark spark-one" aria-hidden="true">✦</span>
   <span class="robot-spark spark-two" aria-hidden="true">✧</span>
   <span class="robot-spark spark-three" aria-hidden="true">·</span>
-  <svg class="robot-art" viewBox="0 0 180 190" xmlns="http://www.w3.org/2000/svg" role="presentation" aria-hidden="true">
-    <defs>
-      <linearGradient id="botShell" x1="15%" y1="0%" x2="85%" y2="100%">
-        <stop offset="0" stop-color="#fffdf1"/>
-        <stop offset=".38" stop-color="#e7e4cf"/>
-        <stop offset=".72" stop-color="#c8c8ad"/>
-        <stop offset="1" stop-color="#87967a"/>
-      </linearGradient>
-      <linearGradient id="botHead" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fffdf2"/>
-        <stop offset=".48" stop-color="#e5e4ce"/>
-        <stop offset="1" stop-color="#9baa8d"/>
-      </linearGradient>
-      <linearGradient id="botVisor" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#314b3b"/>
-        <stop offset=".48" stop-color="#172d24"/>
-        <stop offset="1" stop-color="#0c1b16"/>
-      </linearGradient>
-      <linearGradient id="botGreen" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#d2f6a4"/>
-        <stop offset=".45" stop-color="#87c86b"/>
-        <stop offset="1" stop-color="#38794b"/>
-      </linearGradient>
-      <linearGradient id="botMetal" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#fff9e8"/>
-        <stop offset=".55" stop-color="#d8cba7"/>
-        <stop offset="1" stop-color="#8c9279"/>
-      </linearGradient>
-      <filter id="botShadow" x="-35%" y="-35%" width="170%" height="180%">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>
-        <feOffset dy="3" result="offset"/>
-        <feComponentTransfer><feFuncA type="linear" slope=".24"/></feComponentTransfer>
-        <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-      <filter id="botGlow" x="-100%" y="-100%" width="300%" height="300%">
-        <feGaussianBlur stdDeviation="3" result="blur"/>
-        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-      </filter>
-    </defs>
-    <ellipse cx="90" cy="176" rx="39" ry="6" fill="#435b3e" opacity=".17"/>
-    <g class="robot-antenna">
-      <path d="M90 31V17" stroke="#829476" stroke-width="6" stroke-linecap="round"/>
-      <path d="M90 23V15" stroke="#e7e2c8" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="90" cy="12" r="9" fill="url(#botGreen)" stroke="#648857" stroke-width="2"/>
-      <circle cx="87" cy="9" r="2.2" fill="#fff" opacity=".85"/>
-      <path d="M90 3V0" stroke="#93bf74" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g class="robot-arm robot-arm-left">
-      <path d="M48 111L32 124" stroke="#7b8a70" stroke-width="13" stroke-linecap="round"/>
-      <path d="M48 110L32 123" stroke="url(#botShell)" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="27" cy="127" r="8" fill="url(#botMetal)" stroke="#7c8d72" stroke-width="2"/>
-      <path d="M22 125l-5 3m12 5 4 4" stroke="#8b987c" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g class="robot-arm robot-arm-right">
-      <path d="M132 111L148 124" stroke="#7b8a70" stroke-width="13" stroke-linecap="round"/>
-      <path d="M132 110L148 123" stroke="url(#botShell)" stroke-width="9" stroke-linecap="round"/>
-      <circle cx="153" cy="127" r="8" fill="url(#botMetal)" stroke="#7c8d72" stroke-width="2"/>
-      <path d="M158 125l5 3m-12 5-4 4" stroke="#8b987c" stroke-width="2" stroke-linecap="round"/>
-    </g>
-    <g filter="url(#botShadow)">
-      <rect x="43" y="121" width="94" height="48" rx="21" fill="url(#botShell)" stroke="#819078" stroke-width="2.4"/>
-      <path d="M51 130Q90 112 129 130" fill="none" stroke="#fffdf0" stroke-width="3" opacity=".8"/>
-      <rect x="65" y="143" width="50" height="20" rx="10" fill="#718b5d" stroke="#536e49" stroke-width="1.6"/>
-      <path d="M90 147c-8 0-11 7-11 7s5 1 8 0c5-2 6-7 6-7s-1 0-3 0Z" fill="#d5f2ae"/>
-      <path d="M90 147c-1 5-4 8-8 9" fill="none" stroke="#f5ffe5" stroke-width="1.5"/>
-      <path d="M58 166l-7 10h22l4-8m45-2 7 10h-22l-4-8" fill="url(#botMetal)" stroke="#86947c" stroke-width="2" stroke-linejoin="round"/>
-    </g>
-    <g class="robot-head" filter="url(#botShadow)">
-      <rect x="26" y="28" width="128" height="91" rx="31" fill="url(#botHead)" stroke="#87967b" stroke-width="2.8"/>
-      <path d="M39 44Q51 30 78 31" fill="none" stroke="#fff" stroke-width="4" opacity=".78" stroke-linecap="round"/>
-      <path d="M141 47Q151 63 145 86" fill="none" stroke="#aab99b" stroke-width="3" opacity=".7" stroke-linecap="round"/>
-      <rect x="36" y="39" width="108" height="68" rx="23" fill="url(#botVisor)" stroke="#b5c49e" stroke-width="2.8"/>
-      <path d="M45 47Q90 34 132 47" fill="none" stroke="#fff" stroke-width="2" opacity=".15"/>
-      <g class="robot-eyes" filter="url(#botGlow)">
-        <ellipse class="robot-eye left-eye" cx="68" cy="72" rx="8" ry="12" fill="#d2ff9d"/>
-        <ellipse class="robot-eye right-eye" cx="111" cy="72" rx="8" ry="12" fill="#d2ff9d"/>
-      </g>
-      <path d="M82 91Q90 96 98 91" fill="none" stroke="#a7df85" stroke-width="2.7" stroke-linecap="round"/>
-      <path d="M50 45h80" stroke="#fff" stroke-width="2" opacity=".08"/>
-      <rect x="16" y="58" width="13" height="31" rx="6.5" fill="url(#botMetal)" stroke="#819178" stroke-width="2"/>
-      <rect x="151" y="58" width="13" height="31" rx="6.5" fill="url(#botMetal)" stroke="#819178" stroke-width="2"/>
-      <circle cx="22.5" cy="73" r="3" fill="#9bd47b"/>
-      <circle cx="157.5" cy="73" r="3" fill="#9bd47b"/>
-    </g>
-    <path d="M58 119Q90 127 122 119" fill="none" stroke="#fdf9e8" stroke-width="2" opacity=".8"/>
-    <circle cx="90" cy="137" r="3" fill="#d7e5bd"/>
-    <path d="M90 133v-8" stroke="#8dad76" stroke-width="2" stroke-linecap="round"/>
-  </svg>
+  <img class="robot-art" src="assets/robot-guide.webp" alt="" width="173" height="260" decoding="async">
 </div>>
 <script>
 document.documentElement.classList.add('has-js');
@@ -404,7 +314,7 @@ function robotMoveNear(element,sectionMode=false){
   if(robotTouch.matches){robotDock();return}
   robot.classList.remove('mobile-mode');
   const rect=element.getBoundingClientRect();
-  const w=robot.offsetWidth||118,h=robot.offsetHeight||126;
+  const w=robot.offsetWidth||136,h=robot.offsetHeight||203;
   let x,y;
   if(sectionMode){
     const rightX=window.innerWidth-w-16;
@@ -477,7 +387,7 @@ function robotRest(){
 setTimeout(()=>{
   robot.classList.add('is-visible');
   robotRest();
-  robotSay(robotTouch.matches?"Hi! I'm your little guide. Tap me and I'll tell you about this part of the page.":"Hi! I'm your little guide. Explore a card or section and I'll explain it.",4400);
+  robotSay(robotTouch.matches?"Hi! I'm Roxi. Tap me and I'll tell you about this part of the page.":"Hi! I'm Roxi. Explore a card or section and I'll explain it.",4400);
 },900);
 
 /* Desktop: hover moves the robot beside the content, never after the cursor */
@@ -537,7 +447,7 @@ function robotCelebrate(){
   const current=robotCurrentSection();
   const context=current?robotContext(current):lastContext;
   if(context){lastContext=context;activeContext=context.key;robotSay(context.text,4200)}
-  else robotSay("Beep boop! I'm your little portfolio guide.",2800);
+  else robotSay("Hey! I'm Roxi, your little portfolio guide.",2800);
   robot.classList.remove('is-curious','is-happy');
   void robot.offsetWidth;
   robot.classList.add('is-happy');
