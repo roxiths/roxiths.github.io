@@ -94,34 +94,63 @@
 }
 
 
-/* Mini robot guide */
-#robotCompanion{position:fixed;left:0;top:0;width:96px;height:112px;z-index:38;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform;transform:translate3d(calc(100vw - 120px),65vh,0);transition:opacity .35s ease,transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 9px 13px rgba(39,60,36,.18));outline:none}
+
+/* Local visuals and responsive companion */
+.project-image{display:block;width:100%;aspect-ratio:16/7.2;object-fit:cover;object-position:center;border-radius:14px;margin:0 0 17px;background:linear-gradient(135deg,#e8eedf,#d5dfcb)}
+.project-card{overflow:hidden}
+.project-card .project-topline{align-items:center}
+.portrait{background:linear-gradient(135deg,#e8eedf,#cbd8c2)}
+@media(max-width:760px){.project-image{aspect-ratio:16/8.5;margin-bottom:14px}.project-card{padding:18px}.project-card h3{font-size:17px}.project-card p{font-size:13px}}
+
+/* 3D mini robot guide */
+#robotCompanion{position:fixed;left:0;top:0;width:118px;height:126px;z-index:45;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform;transform:translate3d(calc(100vw - 145px),68vh,0);transition:opacity .38s ease,transform .72s cubic-bezier(.18,.84,.24,1);filter:drop-shadow(0 10px 17px rgba(39,60,36,.18));outline:none;isolation:isolate}
 #robotCompanion.is-visible{opacity:1}
-#robotCompanion:focus-visible{filter:drop-shadow(0 0 0.25rem #8fb47b) drop-shadow(0 9px 13px rgba(39,60,36,.18))}
-#robotCompanion .robot-art{display:block;width:100%;height:100%;overflow:visible;animation:robotHover 3.1s ease-in-out infinite;transform-origin:50% 65%}
-#robotCompanion .robot-head{transform-origin:61px 48px;animation:robotLook 4s ease-in-out infinite}
-#robotCompanion .robot-arm-left{transform-origin:30px 82px;animation:robotArm 3.4s ease-in-out infinite}
-#robotCompanion .robot-antenna-light{animation:robotBlink 2.3s ease-in-out infinite}
-#robotCompanion .robot-bubble{position:absolute;right:75%;top:5px;width:max-content;min-width:150px;max-width:190px;padding:9px 12px;border:1px solid #d7dfce;border-radius:14px 14px 4px 14px;background:rgba(255,255,250,.97);color:#263b2b;font:600 11px/1.45 'DM Sans',sans-serif;box-shadow:0 8px 22px rgba(38,59,43,.12);opacity:0;transform:translateY(5px) scale(.97);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+#robotCompanion:focus-visible{filter:drop-shadow(0 0 5px #89aa78) drop-shadow(0 10px 17px rgba(39,60,36,.2))}
+#robotCompanion .robot-aura{position:absolute;inset:10% 8% 5%;border-radius:50%;background:radial-gradient(ellipse,rgba(165,194,143,.34),rgba(165,194,143,.12) 48%,transparent 72%);filter:blur(7px);animation:robotAura 3.4s ease-in-out infinite;z-index:-1}
+#robotCompanion .robot-orbit{position:absolute;inset:8% -2% 12%;border:1px dashed rgba(111,145,91,.55);border-radius:50%;transform:rotate(-18deg);animation:robotOrbit 11s linear infinite;z-index:-1}
+#robotCompanion .robot-orbit:before,#robotCompanion .robot-orbit:after{content:"";position:absolute;width:6px;height:6px;border-radius:50%;background:#d3b96d;box-shadow:0 0 9px #d3b96d}
+#robotCompanion .robot-orbit:before{left:9%;top:23%}
+#robotCompanion .robot-orbit:after{right:5%;bottom:18%;width:4px;height:4px;background:#80a76c;box-shadow:0 0 8px #80a76c}
+#robotCompanion .robot-art{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;animation:robotFloat 3.4s ease-in-out infinite;transform-origin:50% 65%;filter:drop-shadow(0 5px 5px rgba(39,60,36,.12))}
+#robotCompanion .robot-bubble{position:absolute;right:76%;top:4px;width:max-content;min-width:172px;max-width:220px;padding:11px 13px;border:1px solid #d7dfce;border-radius:15px 15px 5px 15px;background:rgba(255,255,250,.97);color:#263b2b;font:600 11px/1.48 'DM Sans',sans-serif;box-shadow:0 10px 24px rgba(38,59,43,.13);opacity:0;transform:translateY(7px) scale(.96);transform-origin:bottom right;transition:opacity .25s ease,transform .25s ease;pointer-events:none}
 #robotCompanion .robot-bubble.show{opacity:1;transform:translateY(0) scale(1)}
-#robotCompanion .robot-spark{position:absolute;right:2px;top:7px;color:#b4a35d;font-size:17px;opacity:0;pointer-events:none}
-#robotCompanion.is-happy .robot-spark{animation:robotSpark .7s ease-out}
-#robotCompanion.is-happy .robot-art{animation:robotCheer .65s ease-in-out}
-#robotCompanion.is-curious .robot-head{animation:robotNod .6s ease-in-out}
-@keyframes robotHover{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-7px) rotate(-1deg)}}
-@keyframes robotLook{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(3deg)}}
-@keyframes robotArm{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-24deg)}94%{transform:rotate(8deg)}}
-@keyframes robotBlink{0%,43%,48%,100%{opacity:1}45%,46%{opacity:.25}}
-@keyframes robotNod{0%,100%{transform:rotate(0)}35%{transform:rotate(-9deg)}70%{transform:rotate(5deg)}}
-@keyframes robotCheer{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}55%{transform:translateY(0) rotate(5deg)}}
-@keyframes robotSpark{0%{opacity:0;transform:scale(.3) rotate(-25deg)}35%{opacity:1;transform:scale(1.3) rotate(12deg)}100%{opacity:0;transform:scale(.7) rotate(35deg)}}
+#robotCompanion .robot-spark{position:absolute;z-index:2;opacity:0;pointer-events:none;color:#b59c55;text-shadow:0 1px 8px rgba(181,156,85,.45)}
+#robotCompanion .spark-one{right:6px;top:9px;font-size:17px}
+#robotCompanion .spark-two{left:3px;top:34px;font-size:13px}
+#robotCompanion .spark-three{right:12px;bottom:12px;font-size:25px}
+#robotCompanion.is-curious .robot-art{animation:robotCurious .72s ease-in-out}
+#robotCompanion.is-curious .robot-aura{animation:robotAuraHot .9s ease-in-out}
+#robotCompanion.is-happy .robot-art{animation:robotCheer .82s cubic-bezier(.2,.9,.25,1)}
+#robotCompanion.is-happy .robot-spark{animation:robotSpark .9s ease-out}
+#robotCompanion.is-happy .spark-two{animation-delay:.1s}
+#robotCompanion.is-happy .spark-three{animation-delay:.18s}
+#robotCompanion.is-talking .robot-art{animation:robotTalk .55s ease-in-out 2}
+#robotCompanion.mobile-mode{position:fixed;left:auto!important;top:auto!important;right:10px;bottom:82px;transform:none!important;width:76px;height:82px}
+#robotCompanion.mobile-mode .robot-bubble{right:70%;top:-4px;min-width:150px;max-width:min(205px,64vw);font-size:10px}
+#robotCompanion.mobile-mode .robot-orbit{inset:9% 0 11%}
 :root[data-theme="dark"] #robotCompanion .robot-bubble{background:rgba(31,42,33,.97);color:#edf1eb;border-color:#52664f}
-@media(max-width:760px),(pointer:coarse){#robotCompanion{display:none!important}}
-@media(prefers-reduced-motion:reduce){#robotCompanion .robot-art,#robotCompanion .robot-head,#robotCompanion .robot-arm-left,#robotCompanion .robot-antenna-light{animation:none!important}#robotCompanion .robot-bubble{transition:none}}
+@keyframes robotFloat{0%,100%{transform:translateY(0) rotate(1deg) scale(1)}30%{transform:translateY(-7px) rotate(-1deg) scale(1.015)}68%{transform:translateY(-3px) rotate(1.5deg) scale(.995)}}
+@keyframes robotAura{0%,100%{opacity:.5;transform:scale(.93)}50%{opacity:.95;transform:scale(1.08)}}
+@keyframes robotAuraHot{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes robotOrbit{from{rotate:0deg}to{rotate:360deg}}
+@keyframes robotCurious{0%,100%{transform:translateY(0) rotate(0) scale(1)}30%{transform:translateY(-9px) rotate(-6deg) scale(1.1)}62%{transform:translateY(1px) rotate(4deg) scale(.98)}}
+@keyframes robotCheer{0%,100%{transform:translateY(0) rotate(0) scale(1)}22%{transform:translateY(-16px) rotate(-9deg) scale(1.12)}45%{transform:translateY(-3px) rotate(7deg) scale(1.04)}70%{transform:translateY(-9px) rotate(-4deg) scale(1.08)}}
+@keyframes robotTalk{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.035)}}
+@keyframes robotSpark{0%{opacity:0;transform:scale(.2) translateY(5px) rotate(-30deg)}35%{opacity:1;transform:scale(1.25) translateY(-3px) rotate(13deg)}100%{opacity:0;transform:scale(.65) translateY(-14px) rotate(35deg)}}
+@media(max-width:760px){
+  #robotCompanion{width:76px;height:82px}
+  #robotCompanion.mobile-mode{right:10px;bottom:82px;width:76px;height:82px}
+  #robotCompanion .robot-bubble{max-width:190px}
+}
+@media(max-width:380px){#robotCompanion.mobile-mode{right:7px;bottom:78px;width:66px;height:72px}}
+@media(prefers-reduced-motion:reduce){
+  #robotCompanion .robot-art,#robotCompanion .robot-aura,#robotCompanion .robot-orbit{animation:none!important}
+  #robotCompanion .robot-bubble{transition:none}
+}
 
 </style><script>try{const savedTheme=localStorage.getItem('roxiths-theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.dataset.theme=savedTheme}catch(e){}</script></head><body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="#home">Rohith S.</a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button></div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
-<main id="home" class="wrap"><section class="hero"><div><div class="eyebrow">MBA • Marketing & Operations • Computer Science</div><h1>Hi, I'm<br><em>Rohith.</em></h1><p class="role-line">Currently exploring <span id="roleText" class="role-text" aria-live="polite">Marketing & Operations</span><span class="typing-cursor" aria-hidden="true">|</span></p><p class="intro">MBA student with a background in Computer Science, interested in the way technology, business and operations come together. I enjoy learning, solving problems and working with data.</p><div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn secondary" href="https://drive.google.com/file/d/1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu/view" target="_blank" rel="noreferrer">View resume</a></div></div><img class="portrait" src="https://i.postimg.cc/4xYgXZh6/rohiths.jpg" alt="Portrait of Rohith S." loading="eager" fetchpriority="high" decoding="async" referrerpolicy="no-referrer"></section>
+<main id="home" class="wrap"><section class="hero"><div><div class="eyebrow">MBA • Marketing & Operations • Computer Science</div><h1>Hi, I'm<br><em>Rohith.</em></h1><p class="role-line">Currently exploring <span id="roleText" class="role-text" aria-live="polite">Marketing & Operations</span><span class="typing-cursor" aria-hidden="true">|</span></p><p class="intro">MBA student with a background in Computer Science, interested in the way technology, business and operations come together. I enjoy learning, solving problems and working with data.</p><div class="actions"><a class="btn" href="#contact">Get in touch</a><a class="btn secondary" href="https://drive.google.com/file/d/1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu/view" target="_blank" rel="noreferrer">View resume</a></div></div><img class="portrait" src="assets/rohith-profile.webp" alt="Portrait of Rohith S." width="520" height="605" loading="eager" fetchpriority="high" decoding="async"></section>
 <section class="section" id="about"><div class="section-head"><div><div class="kicker">A little about me</div><h2>About</h2></div></div><div class="card"><p>I'm pursuing an MBA in Marketing and Operations after completing my B.Tech in Computer Science. My experience includes working with an enterprise software project, application testing and an operations internship in shipbuilding. I'm interested in roles where I can understand a problem, work with people and use information to improve the way things are done.</p></div></section>
 <section class="section" id="education"><div class="kicker">Learning journey</div><h2>Education</h2><div class="education"><article class="card"><div class="meta">2025–2027</div><h3>MBA — Marketing & Operations</h3><p>Amrita School of Business, Amrita Vishwa Vidyapeetham, Kochi</p><p><strong>CGPA: 7.9</strong></p></article><article class="card"><div class="meta">2020–2024</div><h3>B.Tech — Computer Science</h3><p>John Cox Memorial CSI Institute of Technology</p><p><strong>CGPA: 7.48</strong></p></article></div></section>
 <section class="section" id="experience"><div class="kicker">Where I've worked</div><h2>Experience</h2><div class="grid"><article class="card"><div class="meta">APR 2026 – JUN 2026 · INTERNSHIP</div><h3>Cochin Shipyard Limited</h3><p>Worked on sub-assembly block allocation, contractor performance and lead-time analysis. Looked at production delays and process improvement using Excel, VSM and Fishbone analysis.</p></article><article class="card"><div class="meta">MAR 2025 – JUN 2025</div><h3>KRAN Consulting Pvt. Ltd.</h3><p>Software Engineer Trainee. Worked with Java, SQL and application testing while supporting an enterprise project module.</p></article></div></section>
@@ -133,12 +162,14 @@
 </div>
 <div class="grid project-grid">
   <article class="card project-card reveal" data-category="operations">
+    <img class="project-image" src="assets/shipyard-project.webp" alt="Illustrative shipyard scene showing a steel block being handled and planned" width="320" height="144" loading="lazy" decoding="async">
     <div class="project-topline"><div class="meta">OPERATIONS · COCHIN SHIPYARD</div><span class="project-tag">Internship project</span></div>
     <h3>Sub-Assembly Block Allocation Optimization</h3>
     <p>Looked at contractor performance, lead times and common production delays to understand how sub-assembly work could be allocated more effectively.</p>
     <button class="study-btn" type="button" data-open-study="shipyard">Explore case study <span aria-hidden="true">↗</span></button>
   </article>
   <article class="card project-card reveal" data-category="research">
+    <img class="project-image" src="assets/ai-study-project.webp" alt="Illustrative research workspace with a laptop displaying AI and learning analytics" width="320" height="144" loading="lazy" decoding="async">
     <div class="project-topline"><div class="meta">BUSINESS RESEARCH PROJECT</div><span class="project-tag">MBA research</span></div>
     <h3>Paid AI Tools & Academic Performance</h3>
     <p>Studying how management students use premium AI features and how access relates to learning engagement and perceived academic performance.</p>
@@ -174,35 +205,13 @@
 <section class="section" id="contact"><div class="bottom-panels"><div class="panel resume-panel"><div class="kicker" style="color:#c6d8c1">Resume</div><h2>Want the details?</h2><p>Take a look at my resume for more about my education and experience.</p><div class="actions"><a class="btn" style="background:#e8eedf;color:#263b2b" href="https://drive.google.com/file/d/1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu/view" target="_blank" rel="noreferrer">View resume</a><a class="btn secondary" style="border-color:#829581;color:white" href="https://drive.google.com/uc?export=download&id=1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu">Download</a></div></div><div class="panel contact-panel"><div class="kicker">Say hello</div><h2>Contact</h2><p>Have an opportunity or just want to connect? Feel free to reach out.</p><div class="contact-links"><a href="mailto:roxiths@gmail.com">Email ↗</a><a href="tel:+919037301976">+91 9037301976</a><a href="https://www.linkedin.com/in/roxiths" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></section></main><footer><div class="wrap">© 2026 Rohith S. · Built with care.</div></footer><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div id="robotCompanion" role="button" tabindex="0" aria-label="Mini robot guide" title="Explore the portfolio with me">
 <span class="robot-bubble" id="robotBubble">Beep boop! I'm your little guide. Explore a section and I'll tell you about it.</span>
 <span class="robot-spark">✦</span>
-<svg class="robot-art" viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="presentation">
- <defs>
-  <linearGradient id="robotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9dfad"/><stop offset=".55" stop-color="#86ad75"/><stop offset="1" stop-color="#557d51"/></linearGradient>
-  <linearGradient id="robotScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34483b"/><stop offset="1" stop-color="#172820"/></linearGradient>
-  <linearGradient id="robotMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c7"/><stop offset="1" stop-color="#d9bd82"/></linearGradient>
- </defs>
- <ellipse cx="60" cy="130" rx="28" ry="5" fill="#526b50" opacity=".16"/>
- <path d="M60 17V9" stroke="#668d58" stroke-width="4" stroke-linecap="round"/>
- <circle class="robot-antenna-light" cx="60" cy="7" r="5" fill="#d9b85e" stroke="#8d7c43" stroke-width="1.5"/>
- <path d="M31 48H22Q16 48 16 56V64Q16 71 23 71H31M89 48H98Q104 48 104 56V64Q104 71 97 71H89" fill="url(#robotMetal)" stroke="#6d8e61" stroke-width="2.5"/>
- <g class="robot-head">
-  <rect x="25" y="22" width="70" height="60" rx="19" fill="url(#robotShell)" stroke="#557b4d" stroke-width="2.5"/>
-  <rect x="32" y="30" width="56" height="42" rx="13" fill="url(#robotScreen)" stroke="#b4cb9c" stroke-width="2"/>
-  <ellipse cx="46" cy="48" rx="5" ry="7" fill="#c9eeaa"/>
-  <ellipse cx="74" cy="48" rx="5" ry="7" fill="#c9eeaa"/>
-  <circle cx="47.5" cy="45.5" r="1.7" fill="#fff"/>
-  <circle cx="75.5" cy="45.5" r="1.7" fill="#fff"/>
-  <path d="M48 60Q60 68 72 60" fill="none" stroke="#c9eeaa" stroke-width="2.8" stroke-linecap="round"/>
-  <path d="M37 28Q60 17 83 28" fill="none" stroke="#e1edcf" stroke-width="2" opacity=".65"/>
-  <circle cx="29" cy="56" r="2.5" fill="#e9d49b"/><circle cx="91" cy="56" r="2.5" fill="#e9d49b"/>
- </g>
- <rect x="35" y="83" width="50" height="37" rx="13" fill="url(#robotShell)" stroke="#557b4d" stroke-width="2.5"/>
- <rect x="45" y="90" width="30" height="21" rx="7" fill="#edf0d8" stroke="#819b6d" stroke-width="1.5"/>
- <circle cx="60" cy="100" r="5" fill="#d6b65f"/>
- <path d="M38 118L34 127Q33 131 39 131H49Q53 131 52 126L50 119M70 119L68 126Q67 131 73 131H83Q88 131 85 126L81 118" fill="#668d58" stroke="#4d7548" stroke-width="2" stroke-linejoin="round"/>
- <g class="robot-arm-left"><path d="M35 91L23 102Q19 106 23 110" fill="none" stroke="#719a60" stroke-width="8" stroke-linecap="round"/><circle cx="23" cy="111" r="6" fill="url(#robotMetal)" stroke="#719a60" stroke-width="1.5"/></g>
- <g><path d="M85 91L97 102Q101 106 97 110" fill="none" stroke="#719a60" stroke-width="8" stroke-linecap="round"/><circle cx="97" cy="111" r="6" fill="url(#robotMetal)" stroke="#719a60" stroke-width="1.5"/></g>
- <circle cx="60" cy="77" r="2" fill="#e5cc89"/>
-</svg>
+<div class="robot-aura" aria-hidden="true"></div>
+<div class="robot-orbit" aria-hidden="true"></div>
+<span class="robot-bubble" id="robotBubble" role="status" aria-live="polite">Beep boop! I'm your little guide. Explore a section and I'll explain it.</span>
+<span class="robot-spark spark-one" aria-hidden="true">✦</span>
+<span class="robot-spark spark-two" aria-hidden="true">✧</span>
+<span class="robot-spark spark-three" aria-hidden="true">·</span>
+<img class="robot-art" src="assets/robot-guide.webp" alt="" width="144" height="147" decoding="async" fetchpriority="low">
 </div>
 <script>
 document.documentElement.classList.add('has-js');
@@ -281,30 +290,44 @@ document.querySelectorAll('.case-dialog').forEach(dialog=>{
 });
 
 
-/* Context-aware mini robot guide: moves by section/card, never tracks the cursor */
+
+/* Context-aware robot companion: desktop moves beside content; phones keep it docked */
 const robot=document.getElementById('robotCompanion');
 const robotBubble=document.getElementById('robotBubble');
-let robotBubbleTimer=null,activeContext="";
+const robotTouch=window.matchMedia('(pointer:coarse), (max-width:760px)');
+let robotBubbleTimer=null,activeContext="",lastContext=null;
 const robotClamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-function robotSay(message,duration=2800){
+function robotSay(message,duration=3100){
   robotBubble.textContent=message;
   robotBubble.classList.add('show');
+  robot.classList.add('is-talking');
   clearTimeout(robotBubbleTimer);
-  robotBubbleTimer=setTimeout(()=>robotBubble.classList.remove('show'),duration);
+  robotBubbleTimer=setTimeout(()=>{
+    robotBubble.classList.remove('show');
+    robot.classList.remove('is-talking');
+  },duration);
+}
+function robotDock(){
+  robot.classList.add('mobile-mode','is-visible');
+  robot.style.transform='none';
 }
 function robotMoveNear(element,sectionMode=false){
   if(!element)return;
+  if(robotTouch.matches){robotDock();return}
+  robot.classList.remove('mobile-mode');
   const rect=element.getBoundingClientRect();
-  const w=robot.offsetWidth||96,h=robot.offsetHeight||112;
+  const w=robot.offsetWidth||118,h=robot.offsetHeight||126;
   let x,y;
   if(sectionMode){
-    x=window.innerWidth-w-20;
-    y=robotClamp(rect.top+20,82,window.innerHeight-h-12);
+    const rightX=window.innerWidth-w-16;
+    const leftX=rect.left-w-18;
+    x=rightX>rect.right+12?rightX:(leftX>8?leftX:rightX);
+    y=robotClamp(rect.top+28,86,window.innerHeight-h-14);
   }else{
-    const rightX=rect.right+10;
-    const leftX=rect.left-w-10;
+    const rightX=rect.right+12;
+    const leftX=rect.left-w-14;
     x=rightX+w+8<window.innerWidth?rightX:(leftX>8?leftX:window.innerWidth-w-14);
-    y=robotClamp(rect.top+Math.min(18,Math.max(0,rect.height*.12)),78,window.innerHeight-h-10);
+    y=robotClamp(rect.top+Math.min(18,Math.max(0,rect.height*.12)),82,window.innerHeight-h-12);
   }
   robot.style.transform='translate3d('+Math.round(robotClamp(x,8,window.innerWidth-w-8))+'px,'+Math.round(y)+'px,0)';
   robot.classList.add('is-visible');
@@ -313,8 +336,8 @@ function robotContext(target){
   const project=target.closest('.project-card');
   if(project){
     const title=project.querySelector('h3')?.textContent||'this project';
-    if(title.includes('Sub-Assembly'))return {key:'shipyard',text:'Your Cochin Shipyard project: contractor performance, block allocation and lead-time analysis. Open the card for the full case study.'};
-    if(title.includes('Paid AI'))return {key:'ai-study',text:'Your research project: how paid AI tools relate to student engagement and perceived academic performance.'};
+    if(title.includes('Sub-Assembly'))return {key:'shipyard',text:'This is your Cochin Shipyard project. You analysed contractor performance, block allocation, production delays and lead times.'};
+    if(title.includes('Paid AI'))return {key:'ai-study',text:'This is your MBA research project. It explores how paid AI tools relate to student engagement and perceived academic performance.'};
     return {key:title,text:'A project from your portfolio. Open its case study to see the details.'};
   }
   const section=target.closest('.section');
@@ -322,58 +345,67 @@ function robotContext(target){
   const card=target.closest('.card');
   if(section.id==='education'){
     const title=card?.querySelector('h3')?.textContent||'Education';
-    return {key:'education-'+title,text:title.includes('MBA')?'Your MBA in Marketing & Operations at Amrita, 2025–2027.':'Your B.Tech in Computer Science, 2020–2024.'};
+    return {key:'education-'+title,text:title.includes('MBA')?'MBA in Marketing & Operations at Amrita, 2025–2027.':'B.Tech in Computer Science, 2020–2024.'};
   }
   if(section.id==='experience'){
     const title=card?.querySelector('h3')?.textContent||'Experience';
-    return {key:'experience-'+title,text:title.includes('KRAN')?'KRAN Consulting: software testing and enterprise project support using Java and SQL.':'Cochin Shipyard: operations internship focused on block allocation, contractor performance and lead times.'};
+    return {key:'experience-'+title,text:title.includes('KRAN')?'KRAN Consulting: you supported application testing and an enterprise project module using Java and SQL.':'Cochin Shipyard: you worked on sub-assembly block allocation, contractor performance and lead-time analysis.'};
   }
   const messages={
     about:"A little about Rohith: MBA student in Marketing & Operations with a Computer Science background.",
     skills:"Skills across Java, Python, SQL, Excel, data analysis, process improvement, operations and marketing.",
-    certifications:"Courses and certifications in project management, SAP business processes and supply-chain digitisation.",
-    contact:"Want to connect? You can reach Rohith by email, phone or LinkedIn.",
-    projects:"Your selected projects. Choose a filter or open a card to explore its case study."
+    certifications:"Courses in project management, SAP business processes and supply-chain digitisation.",
+    contact:"Want to connect? Email, phone and LinkedIn links are right here.",
+    projects:"These are the selected projects. Use the filters or open a card for the full case study."
   };
   return {key:section.id,text:messages[section.id]||"Explore this part of the portfolio."};
 }
 function robotShowFor(target,sectionMode=false){
   const context=robotContext(target);
   if(!context)return;
+  lastContext=context;
   robotMoveNear(sectionMode?(target.closest('.section')||target):target,sectionMode);
   robot.classList.add('is-curious');
   if(context.key!==activeContext){
     activeContext=context.key;
-    robotSay(context.text,4300);
+    robotSay(context.text,robotTouch.matches?3600:4200);
   }
+}
+function robotCurrentSection(){
+  const sections=[...document.querySelectorAll('main .section')];
+  const anchorY=window.innerHeight*(robotTouch.matches?.42:.36);
+  return sections.find(section=>{
+    const rect=section.getBoundingClientRect();
+    return rect.top<=anchorY&&rect.bottom>anchorY;
+  })||sections.find(section=>section.getBoundingClientRect().top>0);
 }
 function robotRest(){
   robot.classList.remove('is-curious');
   activeContext="";
+  if(robotTouch.matches){robotDock();return}
+  robot.classList.remove('mobile-mode');
   robot.style.transform='translate3d('+(window.innerWidth-robot.offsetWidth-18)+'px,'+(window.innerHeight-robot.offsetHeight-24)+'px,0)';
 }
 setTimeout(()=>{
   robot.classList.add('is-visible');
   robotRest();
-  robotSay("Beep boop! I'm your mini guide. Hover over a section and I'll explain it.",4400);
-},850);
+  robotSay(robotTouch.matches?"Hi! I'm your little guide. Tap me and I'll tell you about this part of the page.":"Hi! I'm your little guide. Explore a card or section and I'll explain it.",4400);
+},900);
 
-/* Hovering a section or card moves the robot beside that content — not beside the pointer */
+/* Desktop: hover moves the robot beside the content, never after the cursor */
 document.addEventListener('pointerover',event=>{
-  if(event.pointerType!=='mouse')return;
+  if(event.pointerType!=='mouse'||robotTouch.matches)return;
   const target=event.target.closest('.project-card,.section .card,.panel,.section');
   if(!target||target.contains(robot))return;
   robotShowFor(target,target.classList.contains('section'));
 });
 document.addEventListener('pointerout',event=>{
-  if(event.pointerType!=='mouse')return;
+  if(event.pointerType!=='mouse'||robotTouch.matches)return;
   const from=event.target.closest('.project-card,.section .card,.panel,.section');
   const to=event.relatedTarget?.closest?.('.project-card,.section .card,.panel,.section');
-  if(from&&!from.contains(to)){
-    robot.classList.remove('is-curious');
-  }
+  if(from&&!from.contains(to))robot.classList.remove('is-curious');
 });
-/* Navigation hover and keyboard focus both explain the destination */
+/* Navigation hover and keyboard focus explain the destination */
 document.querySelectorAll('a[href^="#"]').forEach(link=>{
   const showDestination=()=>{
     const destination=document.getElementById(link.getAttribute('href').slice(1));
@@ -386,32 +418,52 @@ document.addEventListener('focusin',event=>{
   const target=event.target.closest('.project-card,.section .card,.panel,.section');
   if(target)robotShowFor(target,target.classList.contains('section'));
 });
+
+/* On phones the robot stays docked and follows the section in view with its explanations */
+let scrollContextKey="";
 window.addEventListener('scroll',()=>{
-  if(robotBubble.classList.contains('show'))return;
-  const sections=[...document.querySelectorAll('main .section')];
-  const anchorY=window.innerHeight*.36;
-  const current=sections.find(section=>{
-    const rect=section.getBoundingClientRect();
-    return rect.top<=anchorY&&rect.bottom>anchorY;
-  })||sections.find(section=>section.getBoundingClientRect().top>0);
-  if(current&&current.id!==activeContext){
-    robotShowFor(current,true);
+  const current=robotCurrentSection();
+  if(!current)return;
+  const context=robotContext(current);
+  if(context&&context.key!==scrollContextKey){
+    scrollContextKey=context.key;
+    lastContext=context;
+    if(robotTouch.matches){
+      robotDock();
+      activeContext=context.key;
+      robotSay(context.text,3000);
+    }else if(!robotBubble.classList.contains('show')){
+      robotShowFor(current,true);
+    }
   }
 },{passive:true});
 window.addEventListener('resize',()=>{
+  if(robotTouch.matches){robotDock();return}
   if(!activeContext)robotRest();
 });
+robotTouch.addEventListener?.('change',()=>{
+  if(robotTouch.matches)robotDock();
+  else robotRest();
+});
 function robotCelebrate(){
-  robot.classList.remove('is-happy');
+  const current=robotCurrentSection();
+  const context=current?robotContext(current):lastContext;
+  if(context){lastContext=context;activeContext=context.key;robotSay(context.text,4200)}
+  else robotSay("Beep boop! I'm your little portfolio guide.",2800);
+  robot.classList.remove('is-curious','is-happy');
   void robot.offsetWidth;
   robot.classList.add('is-happy');
-  robotSay("Beep! I'm right here if you need a tour.",2200);
-  setTimeout(()=>robot.classList.remove('is-happy'),700);
+  setTimeout(()=>robot.classList.remove('is-happy'),900);
 }
 robot.addEventListener('click',robotCelebrate);
 robot.addEventListener('keydown',event=>{
   if(event.key==='Enter'||event.key===' '){event.preventDefault();robotCelebrate()}
 });
+/* Make local image failures obvious but never show a broken-image icon */
+document.querySelectorAll('img.project-image,img.portrait').forEach(img=>{
+  img.addEventListener('error',()=>img.classList.add('image-load-failed'),{once:true});
+});
+
 /* Back-to-top */
 const backTop=document.getElementById('backTop');
 window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>500),{passive:true});
