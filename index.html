@@ -26,6 +26,12 @@
 :root[data-theme="dark"] .case-highlight{background:#2a3a2e}
 :root[data-theme="dark"] .case-tools span{background:#2a3a2e;color:#e1ebdc}
 .theme-btn{width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--deep);font-size:19px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:transform .2s,box-shadow .2s;margin-left:auto;margin-right:12px}
+:root[data-theme="dark"] .btn{background:#dce8d8;color:#1c2a1e}
+:root[data-theme="dark"] .resume-panel{background:#293b2e;color:#edf1eb}
+:root[data-theme="dark"] .resume-panel .kicker{color:#c6d8c1!important}
+:root[data-theme="dark"] .resume-panel p{color:#d5ded2}
+:root[data-theme="dark"] .back-top{background:#dce8d8;color:#1c2a1e}
+
 .theme-btn:hover{transform:rotate(-12deg) translateY(-2px);box-shadow:0 8px 18px #263b2b18}
 .role-line{font-size:13px!important;margin:20px 0 0;letter-spacing:.15px}
 .role-text{color:var(--green);font-weight:700;display:inline-block;min-width:185px;transition:opacity .2s}
@@ -182,6 +188,7 @@ if(roleText&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
 }
 
 /* Reveal sections as they enter the viewport */
+document.querySelectorAll('.section').forEach(section=>section.classList.add('reveal'));
 const revealItems=document.querySelectorAll('.reveal');
 if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   const revealObserver=new IntersectionObserver((entries,observer)=>{
