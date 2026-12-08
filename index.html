@@ -94,31 +94,30 @@
 }
 
 
-/* Little dragon companion */
-#dragonCompanion{position:fixed;left:0;top:0;width:112px;height:112px;z-index:38;pointer-events:none;opacity:0;will-change:transform;transition:opacity .35s ease;filter:drop-shadow(0 9px 13px rgba(39,60,36,.18))}
-#dragonCompanion.is-visible{opacity:1}
-#dragonCompanion .dragon-art{display:block;width:100%;height:100%;object-fit:contain;animation:dragonFloat 2.7s ease-in-out infinite;transform-origin:52% 60%}
-#dragonCompanion .dragon-wing-back{transform-origin:63px 78px;animation:dragonWingBack 1.05s ease-in-out infinite}
-#dragonCompanion .dragon-wing-front{transform-origin:117px 78px;animation:dragonWingFront 1.05s ease-in-out infinite}
-#dragonCompanion .dragon-tail{transform-origin:59px 112px;animation:dragonTail 2.1s ease-in-out infinite}
-@keyframes dragonWingBack{0%,100%{transform:rotate(3deg)}50%{transform:rotate(-13deg)}}
-@keyframes dragonWingFront{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(12deg)}}
-@keyframes dragonTail{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(5deg)}}
-@media(prefers-reduced-motion:reduce){#dragonCompanion .dragon-wing,#dragonCompanion .dragon-tail{animation:none!important}}
-
-#dragonCompanion.is-curious .dragon-art{animation:dragonPeek .7s ease-in-out}
-#dragonCompanion.is-excited .dragon-art{animation:dragonCheer .72s ease-in-out}
-#dragonCompanion .dragon-bubble{position:absolute;left:72%;bottom:78%;min-width:154px;max-width:190px;padding:9px 12px;border:1px solid #d7dfce;border-radius:14px 14px 14px 4px;background:rgba(255,255,250,.96);color:#263b2b;font:600 11px/1.4 'DM Sans',sans-serif;box-shadow:0 8px 22px rgba(38,59,43,.12);opacity:0;transform:translateY(5px) scale(.96);transition:opacity .22s ease,transform .22s ease}
-#dragonCompanion .dragon-bubble.show{opacity:1;transform:translateY(0) scale(1)}
-#dragonCompanion .dragon-spark{position:absolute;right:2px;top:8px;color:#b4a35d;font-size:17px;opacity:0;pointer-events:none}
-#dragonCompanion.is-excited .dragon-spark{animation:dragonSpark .7s ease-out}
-@keyframes dragonFloat{0%,100%{transform:translateY(0) rotate(2deg) scaleY(1)}50%{transform:translateY(-8px) rotate(-2deg) scaleY(.985)}}
-@keyframes dragonPeek{0%,100%{transform:translateY(0) rotate(0) scale(1)}35%{transform:translateY(-10px) rotate(-5deg) scale(1.06)}70%{transform:translateY(1px) rotate(3deg) scale(.98)}}
-@keyframes dragonCheer{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-16px) rotate(-9deg) scale(1.1)}50%{transform:translateY(-4px) rotate(8deg) scale(1.04)}75%{transform:translateY(-12px) rotate(-4deg) scale(1.08)}}
-@keyframes dragonSpark{0%{opacity:0;transform:scale(.3) rotate(-25deg)}35%{opacity:1;transform:scale(1.3) rotate(12deg)}100%{opacity:0;transform:scale(.7) rotate(35deg)}}
-:root[data-theme="dark"] #dragonCompanion .dragon-bubble{background:rgba(31,42,33,.97);color:#edf1eb;border-color:#52664f}
-@media(max-width:760px),(pointer:coarse){#dragonCompanion{display:none!important}}
-@media(prefers-reduced-motion:reduce){#dragonCompanion .dragon-art{animation:none!important}#dragonCompanion .dragon-bubble{transition:none}}
+/* Mini robot guide */
+#robotCompanion{position:fixed;left:0;top:0;width:96px;height:112px;z-index:38;pointer-events:auto;cursor:pointer;opacity:0;will-change:transform;transform:translate3d(calc(100vw - 120px),65vh,0);transition:opacity .35s ease,transform .65s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 9px 13px rgba(39,60,36,.18));outline:none}
+#robotCompanion.is-visible{opacity:1}
+#robotCompanion:focus-visible{filter:drop-shadow(0 0 0.25rem #8fb47b) drop-shadow(0 9px 13px rgba(39,60,36,.18))}
+#robotCompanion .robot-art{display:block;width:100%;height:100%;overflow:visible;animation:robotHover 3.1s ease-in-out infinite;transform-origin:50% 65%}
+#robotCompanion .robot-head{transform-origin:61px 48px;animation:robotLook 4s ease-in-out infinite}
+#robotCompanion .robot-arm-left{transform-origin:30px 82px;animation:robotArm 3.4s ease-in-out infinite}
+#robotCompanion .robot-antenna-light{animation:robotBlink 2.3s ease-in-out infinite}
+#robotCompanion .robot-bubble{position:absolute;right:75%;top:5px;width:max-content;min-width:150px;max-width:190px;padding:9px 12px;border:1px solid #d7dfce;border-radius:14px 14px 4px 14px;background:rgba(255,255,250,.97);color:#263b2b;font:600 11px/1.45 'DM Sans',sans-serif;box-shadow:0 8px 22px rgba(38,59,43,.12);opacity:0;transform:translateY(5px) scale(.97);transition:opacity .22s ease,transform .22s ease;pointer-events:none}
+#robotCompanion .robot-bubble.show{opacity:1;transform:translateY(0) scale(1)}
+#robotCompanion .robot-spark{position:absolute;right:2px;top:7px;color:#b4a35d;font-size:17px;opacity:0;pointer-events:none}
+#robotCompanion.is-happy .robot-spark{animation:robotSpark .7s ease-out}
+#robotCompanion.is-happy .robot-art{animation:robotCheer .65s ease-in-out}
+#robotCompanion.is-curious .robot-head{animation:robotNod .6s ease-in-out}
+@keyframes robotHover{0%,100%{transform:translateY(0) rotate(1deg)}50%{transform:translateY(-7px) rotate(-1deg)}}
+@keyframes robotLook{0%,100%{transform:rotate(0)}30%{transform:rotate(-4deg)}65%{transform:rotate(3deg)}}
+@keyframes robotArm{0%,80%,100%{transform:rotate(0)}88%{transform:rotate(-24deg)}94%{transform:rotate(8deg)}}
+@keyframes robotBlink{0%,43%,48%,100%{opacity:1}45%,46%{opacity:.25}}
+@keyframes robotNod{0%,100%{transform:rotate(0)}35%{transform:rotate(-9deg)}70%{transform:rotate(5deg)}}
+@keyframes robotCheer{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-10px) rotate(-7deg)}55%{transform:translateY(0) rotate(5deg)}}
+@keyframes robotSpark{0%{opacity:0;transform:scale(.3) rotate(-25deg)}35%{opacity:1;transform:scale(1.3) rotate(12deg)}100%{opacity:0;transform:scale(.7) rotate(35deg)}}
+:root[data-theme="dark"] #robotCompanion .robot-bubble{background:rgba(31,42,33,.97);color:#edf1eb;border-color:#52664f}
+@media(max-width:760px),(pointer:coarse){#robotCompanion{display:none!important}}
+@media(prefers-reduced-motion:reduce){#robotCompanion .robot-art,#robotCompanion .robot-head,#robotCompanion .robot-arm-left,#robotCompanion .robot-antenna-light{animation:none!important}#robotCompanion .robot-bubble{transition:none}}
 
 </style><script>try{const savedTheme=localStorage.getItem('roxiths-theme');if(savedTheme==='dark'||savedTheme==='light')document.documentElement.dataset.theme=savedTheme}catch(e){}</script></head><body>
 <header class="site-header"><div class="wrap nav"><a class="brand" href="#home">Rohith S.</a><nav class="links" aria-label="Main navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav><button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button><button class="menu-btn" id="menuBtn" aria-label="Open navigation" aria-expanded="false">☰</button></div><nav class="mobile-menu" id="mobileMenu" aria-label="Mobile navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#education">Education</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav></header>
@@ -172,53 +171,39 @@
 </dialog>
 <section class="section" id="skills"><div class="kicker">What I work with</div><h2>Skills</h2><div class="skills"><span>Java</span><span>Python</span><span>SQL</span><span>Excel</span><span>Data Analysis</span><span>Process Improvement</span><span>Operations Management</span><span>Marketing</span><span>Value Stream Mapping</span></div></section>
 <section class="section" id="certifications"><div class="kicker">Courses & learning</div><h2>Certifications</h2><div class="card certs"><a href="https://coursera.org/verify/DHQ353ZSJ87J" target="_blank" rel="noreferrer">Foundations of Project Management — Google / Coursera ↗</a><a href="https://badger.learning.sap.com/verify/xugyp-dyfel-vemad-ginym-cebum" target="_blank" rel="noreferrer">Exploring End-to-End Business Processes in SAP Business Suite — SAP Learning ↗</a><a href="https://coursera.org/verify/LQ51H0TQQJL1" target="_blank" rel="noreferrer">Supply Chain Digitization: Strategy and Design — IIM Ahmedabad / Coursera ↗</a></div></section>
-<section class="section" id="contact"><div class="bottom-panels"><div class="panel resume-panel"><div class="kicker" style="color:#c6d8c1">Resume</div><h2>Want the details?</h2><p>Take a look at my resume for more about my education and experience.</p><div class="actions"><a class="btn" style="background:#e8eedf;color:#263b2b" href="https://drive.google.com/file/d/1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu/view" target="_blank" rel="noreferrer">View resume</a><a class="btn secondary" style="border-color:#829581;color:white" href="https://drive.google.com/uc?export=download&id=1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu">Download</a></div></div><div class="panel contact-panel"><div class="kicker">Say hello</div><h2>Contact</h2><p>Have an opportunity or just want to connect? Feel free to reach out.</p><div class="contact-links"><a href="mailto:roxiths@gmail.com">Email ↗</a><a href="tel:+919037301976">+91 9037301976</a><a href="https://www.linkedin.com/in/roxiths" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></section></main><footer><div class="wrap">© 2026 Rohith S. · Built with care.</div></footer><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div id="dragonCompanion" aria-hidden="true"><span class="dragon-bubble" id="dragonBubble">Hey! I'm your little guide. Move around and I'll follow.</span><span class="dragon-spark">✦</span><svg class="dragon-art" viewBox="0 0 180 150" xmlns="http://www.w3.org/2000/svg" role="presentation">
-<defs>
- <linearGradient id="dragonSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9dc76"/><stop offset=".52" stop-color="#78b64f"/><stop offset="1" stop-color="#477c3d"/></linearGradient>
- <linearGradient id="dragonBelly" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0c6"/><stop offset="1" stop-color="#e4c78d"/></linearGradient>
- <linearGradient id="dragonWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d5e99a"/><stop offset="1" stop-color="#79ad55"/></linearGradient>
- <linearGradient id="dragonHorn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0ad"/><stop offset="1" stop-color="#c89543"/></linearGradient>
- <filter id="dragonShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="2.2"/></filter>
-</defs>
-<ellipse cx="91" cy="137" rx="46" ry="6" fill="#526b50" opacity=".14" filter="url(#dragonShadow)"/>
-<g class="dragon-wing dragon-wing-back">
- <path d="M77 74 Q46 19 9 25 Q14 47 4 62 Q28 56 30 90 Q47 70 63 105Z" fill="url(#dragonWing)" stroke="#4f873e" stroke-width="3" stroke-linejoin="round"/>
- <path d="M18 34 Q34 56 57 83 M28 61 Q47 67 63 91" fill="none" stroke="#f2e5b5" stroke-width="2" opacity=".8"/>
-</g>
-<g class="dragon-tail">
- <path d="M60 103 Q39 126 20 116 Q12 110 17 101 Q22 95 29 101 Q20 87 9 92 Q-1 102 11 119 Q31 141 63 119" fill="none" stroke="#5d9947" stroke-width="12" stroke-linecap="round"/>
- <path d="M17 96 Q5 88 0 93 Q7 106 18 107 Q13 101 17 96Z" fill="#c2dd78" stroke="#548a3f" stroke-width="2"/>
-</g>
-<g class="dragon-body">
- <ellipse cx="83" cy="100" rx="43" ry="31" fill="url(#dragonSkin)" stroke="#4c843e" stroke-width="2"/>
- <path d="M75 76 Q92 89 101 116 Q87 136 69 124 Q79 105 75 76Z" fill="url(#dragonBelly)" stroke="#d0b77c" stroke-width="1.5"/>
- <path d="M78 91 Q89 95 98 93 M77 102 Q91 107 99 104 M73 113 Q88 118 96 115" fill="none" stroke="#c8ac72" stroke-width="1.4" opacity=".7"/>
- <ellipse cx="58" cy="121" rx="15" ry="8" fill="#6da94d"/>
- <ellipse cx="101" cy="123" rx="15" ry="8" fill="#6da94d"/>
- <path d="M46 121 l-3 5 18 1 5-5 M91 124 l-2 5 19 0 4-5" fill="#f5dfae" stroke="#4d823d" stroke-width="1.3"/>
-</g>
-<g class="dragon-wing dragon-wing-front">
- <path d="M102 76 Q120 30 157 31 Q152 51 173 64 Q146 61 144 94 Q127 76 112 107Z" fill="url(#dragonWing)" stroke="#4f873e" stroke-width="3" stroke-linejoin="round"/>
- <path d="M157 39 Q140 60 120 84 M150 67 Q132 69 116 94" fill="none" stroke="#f2e5b5" stroke-width="2" opacity=".8"/>
-</g>
-<g class="dragon-head">
- <path d="M91 39 Q72 8 60 15 Q61 35 79 47 M122 35 Q130 3 146 8 Q148 29 132 45" fill="url(#dragonHorn)" stroke="#b98235" stroke-width="2.5" stroke-linejoin="round"/>
- <path d="M83 49 Q75 28 59 31 Q64 48 82 58 M124 47 Q137 26 153 31 Q150 48 132 57" fill="#69a94a" stroke="#4f873e" stroke-width="2"/>
- <ellipse cx="108" cy="61" rx="39" ry="34" fill="url(#dragonSkin)" stroke="#4c843e" stroke-width="2.3"/>
- <ellipse cx="119" cy="78" rx="25" ry="16" fill="url(#dragonBelly)" stroke="#d0b77c" stroke-width="1.5"/>
- <ellipse cx="98" cy="57" rx="10" ry="13" fill="#fffdf1"/>
- <ellipse cx="125" cy="55" rx="10" ry="13" fill="#fffdf1"/>
- <ellipse cx="101" cy="59" rx="5" ry="7" fill="#31472e"/>
- <ellipse cx="128" cy="57" rx="5" ry="7" fill="#31472e"/>
- <circle cx="103" cy="56" r="2.3" fill="white"/><circle cx="130" cy="54" r="2.3" fill="white"/>
- <path d="M113 76 Q124 87 137 77 Q131 97 116 88Z" fill="#704a36"/>
- <path d="M117 79 Q126 83 133 79" fill="none" stroke="#fff0ce" stroke-width="3" stroke-linecap="round"/>
- <path d="M94 42 Q100 37 106 41 M120 39 Q126 34 132 39" fill="none" stroke="#477c3d" stroke-width="3" stroke-linecap="round"/>
- <circle cx="86" cy="74" r="4" fill="#d3a16f" opacity=".5"/>
- <circle cx="143" cy="70" r="4" fill="#d3a16f" opacity=".5"/>
- <path d="M88 27 l-4-9 M99 23 l-1-10 M111 24 l3-10" stroke="#7da84e" stroke-width="5" stroke-linecap="round"/>
-</g>
-</svg></div>
+<section class="section" id="contact"><div class="bottom-panels"><div class="panel resume-panel"><div class="kicker" style="color:#c6d8c1">Resume</div><h2>Want the details?</h2><p>Take a look at my resume for more about my education and experience.</p><div class="actions"><a class="btn" style="background:#e8eedf;color:#263b2b" href="https://drive.google.com/file/d/1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu/view" target="_blank" rel="noreferrer">View resume</a><a class="btn secondary" style="border-color:#829581;color:white" href="https://drive.google.com/uc?export=download&id=1GAXeI87vFbc4beVf-tq2zkz1XWrvoCxu">Download</a></div></div><div class="panel contact-panel"><div class="kicker">Say hello</div><h2>Contact</h2><p>Have an opportunity or just want to connect? Feel free to reach out.</p><div class="contact-links"><a href="mailto:roxiths@gmail.com">Email ↗</a><a href="tel:+919037301976">+91 9037301976</a><a href="https://www.linkedin.com/in/roxiths" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div></div></section></main><footer><div class="wrap">© 2026 Rohith S. · Built with care.</div></footer><button class="back-top" id="backTop" type="button" aria-label="Back to top" title="Back to top">↑</button><div id="robotCompanion" role="button" tabindex="0" aria-label="Mini robot guide" title="Explore the portfolio with me">
+<span class="robot-bubble" id="robotBubble">Beep boop! I'm your little guide. Explore a section and I'll tell you about it.</span>
+<span class="robot-spark">✦</span>
+<svg class="robot-art" viewBox="0 0 120 138" xmlns="http://www.w3.org/2000/svg" role="presentation">
+ <defs>
+  <linearGradient id="robotShell" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9dfad"/><stop offset=".55" stop-color="#86ad75"/><stop offset="1" stop-color="#557d51"/></linearGradient>
+  <linearGradient id="robotScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34483b"/><stop offset="1" stop-color="#172820"/></linearGradient>
+  <linearGradient id="robotMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c7"/><stop offset="1" stop-color="#d9bd82"/></linearGradient>
+ </defs>
+ <ellipse cx="60" cy="130" rx="28" ry="5" fill="#526b50" opacity=".16"/>
+ <path d="M60 17V9" stroke="#668d58" stroke-width="4" stroke-linecap="round"/>
+ <circle class="robot-antenna-light" cx="60" cy="7" r="5" fill="#d9b85e" stroke="#8d7c43" stroke-width="1.5"/>
+ <path d="M31 48H22Q16 48 16 56V64Q16 71 23 71H31M89 48H98Q104 48 104 56V64Q104 71 97 71H89" fill="url(#robotMetal)" stroke="#6d8e61" stroke-width="2.5"/>
+ <g class="robot-head">
+  <rect x="25" y="22" width="70" height="60" rx="19" fill="url(#robotShell)" stroke="#557b4d" stroke-width="2.5"/>
+  <rect x="32" y="30" width="56" height="42" rx="13" fill="url(#robotScreen)" stroke="#b4cb9c" stroke-width="2"/>
+  <ellipse cx="46" cy="48" rx="5" ry="7" fill="#c9eeaa"/>
+  <ellipse cx="74" cy="48" rx="5" ry="7" fill="#c9eeaa"/>
+  <circle cx="47.5" cy="45.5" r="1.7" fill="#fff"/>
+  <circle cx="75.5" cy="45.5" r="1.7" fill="#fff"/>
+  <path d="M48 60Q60 68 72 60" fill="none" stroke="#c9eeaa" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M37 28Q60 17 83 28" fill="none" stroke="#e1edcf" stroke-width="2" opacity=".65"/>
+  <circle cx="29" cy="56" r="2.5" fill="#e9d49b"/><circle cx="91" cy="56" r="2.5" fill="#e9d49b"/>
+ </g>
+ <rect x="35" y="83" width="50" height="37" rx="13" fill="url(#robotShell)" stroke="#557b4d" stroke-width="2.5"/>
+ <rect x="45" y="90" width="30" height="21" rx="7" fill="#edf0d8" stroke="#819b6d" stroke-width="1.5"/>
+ <circle cx="60" cy="100" r="5" fill="#d6b65f"/>
+ <path d="M38 118L34 127Q33 131 39 131H49Q53 131 52 126L50 119M70 119L68 126Q67 131 73 131H83Q88 131 85 126L81 118" fill="#668d58" stroke="#4d7548" stroke-width="2" stroke-linejoin="round"/>
+ <g class="robot-arm-left"><path d="M35 91L23 102Q19 106 23 110" fill="none" stroke="#719a60" stroke-width="8" stroke-linecap="round"/><circle cx="23" cy="111" r="6" fill="url(#robotMetal)" stroke="#719a60" stroke-width="1.5"/></g>
+ <g><path d="M85 91L97 102Q101 106 97 110" fill="none" stroke="#719a60" stroke-width="8" stroke-linecap="round"/><circle cx="97" cy="111" r="6" fill="url(#robotMetal)" stroke="#719a60" stroke-width="1.5"/></g>
+ <circle cx="60" cy="77" r="2" fill="#e5cc89"/>
+</svg>
+</div>
 <script>
 document.documentElement.classList.add('has-js');
 const btn=document.getElementById('menuBtn'),menu=document.getElementById('mobileMenu');
@@ -296,78 +281,137 @@ document.querySelectorAll('.case-dialog').forEach(dialog=>{
 });
 
 
-/* Interactive mini dragon companion */
-const dragon=document.getElementById('dragonCompanion');
-const dragonBubble=document.getElementById('dragonBubble');
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let dragonX=Math.max(18,window.innerWidth-150),dragonY=Math.max(90,window.innerHeight*.63);
-let targetX=dragonX,targetY=dragonY,lastPointerX=null,faceLeft=false,bubbleTimer=null,hideTimer=null;
-const clamp=(value,min,max)=>Math.max(min,Math.min(max,value));
-function showDragonBubble(message,duration=2600){
-  dragonBubble.textContent=message;
-  dragonBubble.classList.add('show');
-  clearTimeout(bubbleTimer);
-  bubbleTimer=setTimeout(()=>dragonBubble.classList.remove('show'),duration);
+/* Context-aware mini robot guide: moves by section/card, never tracks the cursor */
+const robot=document.getElementById('robotCompanion');
+const robotBubble=document.getElementById('robotBubble');
+let robotBubbleTimer=null,activeContext="";
+const robotClamp=(value,min,max)=>Math.max(min,Math.min(max,value));
+function robotSay(message,duration=2800){
+  robotBubble.textContent=message;
+  robotBubble.classList.add('show');
+  clearTimeout(robotBubbleTimer);
+  robotBubbleTimer=setTimeout(()=>robotBubble.classList.remove('show'),duration);
 }
-function positionDragon(){
-  const width=dragon.offsetWidth||112,height=dragon.offsetHeight||112;
-  dragonX+=(targetX-dragonX)*(reducedMotion?1:.12);
-  dragonY+=(targetY-dragonY)*(reducedMotion?1:.12);
-  dragon.style.transform='translate3d('+dragonX+'px,'+dragonY+'px,0) scaleX('+(faceLeft?-1:1)+')';
-  requestAnimationFrame(positionDragon);
+function robotMoveNear(element,sectionMode=false){
+  if(!element)return;
+  const rect=element.getBoundingClientRect();
+  const w=robot.offsetWidth||96,h=robot.offsetHeight||112;
+  let x,y;
+  if(sectionMode){
+    x=window.innerWidth-w-20;
+    y=robotClamp(rect.top+20,82,window.innerHeight-h-12);
+  }else{
+    const rightX=rect.right+10;
+    const leftX=rect.left-w-10;
+    x=rightX+w+8<window.innerWidth?rightX:(leftX>8?leftX:window.innerWidth-w-14);
+    y=robotClamp(rect.top+Math.min(18,Math.max(0,rect.height*.12)),78,window.innerHeight-h-10);
+  }
+  robot.style.transform='translate3d('+Math.round(robotClamp(x,8,window.innerWidth-w-8))+'px,'+Math.round(y)+'px,0)';
+  robot.classList.add('is-visible');
 }
-requestAnimationFrame(positionDragon);
+function robotContext(target){
+  const project=target.closest('.project-card');
+  if(project){
+    const title=project.querySelector('h3')?.textContent||'this project';
+    if(title.includes('Sub-Assembly'))return {key:'shipyard',text:'Your Cochin Shipyard project: contractor performance, block allocation and lead-time analysis. Open the card for the full case study.'};
+    if(title.includes('Paid AI'))return {key:'ai-study',text:'Your research project: how paid AI tools relate to student engagement and perceived academic performance.'};
+    return {key:title,text:'A project from your portfolio. Open its case study to see the details.'};
+  }
+  const section=target.closest('.section');
+  if(!section)return null;
+  const card=target.closest('.card');
+  if(section.id==='education'){
+    const title=card?.querySelector('h3')?.textContent||'Education';
+    return {key:'education-'+title,text:title.includes('MBA')?'Your MBA in Marketing & Operations at Amrita, 2025–2027.':'Your B.Tech in Computer Science, 2020–2024.'};
+  }
+  if(section.id==='experience'){
+    const title=card?.querySelector('h3')?.textContent||'Experience';
+    return {key:'experience-'+title,text:title.includes('KRAN')?'KRAN Consulting: software testing and enterprise project support using Java and SQL.':'Cochin Shipyard: operations internship focused on block allocation, contractor performance and lead times.'};
+  }
+  const messages={
+    about:"A little about Rohith: MBA student in Marketing & Operations with a Computer Science background.",
+    skills:"Skills across Java, Python, SQL, Excel, data analysis, process improvement, operations and marketing.",
+    certifications:"Courses and certifications in project management, SAP business processes and supply-chain digitisation.",
+    contact:"Want to connect? You can reach Rohith by email, phone or LinkedIn.",
+    projects:"Your selected projects. Choose a filter or open a card to explore its case study."
+  };
+  return {key:section.id,text:messages[section.id]||"Explore this part of the portfolio."};
+}
+function robotShowFor(target,sectionMode=false){
+  const context=robotContext(target);
+  if(!context)return;
+  robotMoveNear(sectionMode?(target.closest('.section')||target):target,sectionMode);
+  robot.classList.add('is-curious');
+  if(context.key!==activeContext){
+    activeContext=context.key;
+    robotSay(context.text,4300);
+  }
+}
+function robotRest(){
+  robot.classList.remove('is-curious');
+  activeContext="";
+  robot.style.transform='translate3d('+(window.innerWidth-robot.offsetWidth-18)+'px,'+(window.innerHeight-robot.offsetHeight-24)+'px,0)';
+}
 setTimeout(()=>{
-  dragon.classList.add('is-visible');
-  showDragonBubble("Hey! I'm your little guide. Move around and I'll follow.",4200);
-},900);
-window.addEventListener('pointermove',event=>{
-  if(event.pointerType!=='mouse')return;
-  const velocity=lastPointerX===null?0:event.clientX-lastPointerX;
-  if(Math.abs(velocity)>1)faceLeft=velocity<0;
-  lastPointerX=event.clientX;
-  const w=dragon.offsetWidth||112,h=dragon.offsetHeight||112;
-  const side=faceLeft?-w-28:28;
-  targetX=clamp(event.clientX+side,8,window.innerWidth-w-8);
-  targetY=clamp(event.clientY+22,76,window.innerHeight-h-12);
-  dragon.classList.add('is-visible');
-},{passive:true});
-window.addEventListener('pointerleave',event=>{
-  if(event.pointerType&&event.pointerType!=='mouse')return;
-  targetX=clamp(window.innerWidth-142,8,window.innerWidth-120);
-  targetY=clamp(window.innerHeight-165,76,window.innerHeight-125);
-});
-window.addEventListener('resize',()=>{
-  targetX=clamp(targetX,8,window.innerWidth-120);
-  targetY=clamp(targetY,76,window.innerHeight-125);
-});
-let lastCuriousAt=0;
+  robot.classList.add('is-visible');
+  robotRest();
+  robotSay("Beep boop! I'm your mini guide. Hover over a section and I'll explain it.",4400);
+},850);
+
+/* Hovering a section or card moves the robot beside that content — not beside the pointer */
 document.addEventListener('pointerover',event=>{
   if(event.pointerType!=='mouse')return;
-  const interactive=event.target.closest('.project-card,.card,.panel,.timeline-card');
-  if(!interactive)return;
-  dragon.classList.add('is-curious');
-  if(Date.now()-lastCuriousAt>4500){
-    lastCuriousAt=Date.now();
-    showDragonBubble(interactive.classList.contains('project-card')?"Ooh, let's check this out!":"Looks interesting!",2200);
-  }
+  const target=event.target.closest('.project-card,.section .card,.panel,.section');
+  if(!target||target.contains(robot))return;
+  robotShowFor(target,target.classList.contains('section'));
 });
 document.addEventListener('pointerout',event=>{
   if(event.pointerType!=='mouse')return;
-  if(event.target.closest('.project-card,.card,.panel,.timeline-card')){
-    dragon.classList.remove('is-curious');
+  const from=event.target.closest('.project-card,.section .card,.panel,.section');
+  const to=event.relatedTarget?.closest?.('.project-card,.section .card,.panel,.section');
+  if(from&&!from.contains(to)){
+    robot.classList.remove('is-curious');
   }
 });
-document.addEventListener('click',()=>{
-  dragon.classList.remove('is-curious');
-  dragon.classList.remove('is-excited');
-  void dragon.offsetWidth;
-  dragon.classList.add('is-excited');
-  showDragonBubble("Whee! ✨",1200);
-  clearTimeout(hideTimer);
-  hideTimer=setTimeout(()=>dragon.classList.remove('is-excited'),760);
+/* Navigation hover and keyboard focus both explain the destination */
+document.querySelectorAll('a[href^="#"]').forEach(link=>{
+  const showDestination=()=>{
+    const destination=document.getElementById(link.getAttribute('href').slice(1));
+    if(destination)robotShowFor(destination,true);
+  };
+  link.addEventListener('mouseenter',showDestination);
+  link.addEventListener('focus',showDestination);
+});
+document.addEventListener('focusin',event=>{
+  const target=event.target.closest('.project-card,.section .card,.panel,.section');
+  if(target)robotShowFor(target,target.classList.contains('section'));
+});
+window.addEventListener('scroll',()=>{
+  if(robotBubble.classList.contains('show'))return;
+  const sections=[...document.querySelectorAll('main .section')];
+  const anchorY=window.innerHeight*.36;
+  const current=sections.find(section=>{
+    const rect=section.getBoundingClientRect();
+    return rect.top<=anchorY&&rect.bottom>anchorY;
+  })||sections.find(section=>section.getBoundingClientRect().top>0);
+  if(current&&current.id!==activeContext){
+    robotShowFor(current,true);
+  }
 },{passive:true});
-
+window.addEventListener('resize',()=>{
+  if(!activeContext)robotRest();
+});
+function robotCelebrate(){
+  robot.classList.remove('is-happy');
+  void robot.offsetWidth;
+  robot.classList.add('is-happy');
+  robotSay("Beep! I'm right here if you need a tour.",2200);
+  setTimeout(()=>robot.classList.remove('is-happy'),700);
+}
+robot.addEventListener('click',robotCelebrate);
+robot.addEventListener('keydown',event=>{
+  if(event.key==='Enter'||event.key===' '){event.preventDefault();robotCelebrate()}
+});
 /* Back-to-top */
 const backTop=document.getElementById('backTop');
 window.addEventListener('scroll',()=>backTop.classList.toggle('visible',window.scrollY>500),{passive:true});
