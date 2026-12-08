@@ -108,6 +108,7 @@
 /* Jarvis-inspired Roxi portfolio orb and information panel */
 .assistant-orb{position:fixed;right:24px;top:50%;z-index:112;width:66px;height:66px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;transform:translateY(-50%);display:grid;place-items:center;isolation:isolate;filter:drop-shadow(0 7px 15px rgba(25,100,190,.24));transition:transform .28s ease,filter .28s ease}
 .assistant-orb:hover{transform:translateY(-50%) scale(1.1);filter:drop-shadow(0 9px 22px rgba(39,145,255,.42))}
+.assistant-orb.is-open{opacity:0;pointer-events:none;transform:translate(14px,-50%)}
 .assistant-orb:focus-visible{outline:2px solid #67b8ff;outline-offset:6px}
 .orb-core{position:absolute;inset:12px;border-radius:50%;background:radial-gradient(circle at 33% 26%,#d5fbff 0 4%,#66d8ff 10%,#1e8cff 31%,#0750a7 66%,#041c4f 100%);box-shadow:inset -5px -7px 13px rgba(0,16,76,.65),inset 4px 4px 12px rgba(255,255,255,.62),0 0 10px #42bfff,0 0 25px rgba(25,153,255,.9),0 0 47px rgba(0,114,255,.46);animation:orbBreathe 3.2s ease-in-out infinite;overflow:hidden}
 .orb-light{position:absolute;left:19%;top:13%;width:36%;height:19%;border-radius:50%;background:rgba(255,255,255,.82);filter:blur(3px);transform:rotate(-32deg)}
@@ -158,6 +159,7 @@
 @media(max-width:760px){
   .assistant-orb{right:15px;top:auto;bottom:18px;width:58px;height:58px;transform:none}
   .assistant-orb:hover{transform:scale(1.06)}
+  .assistant-orb.is-open{transform:translateY(14px)}
   .assistant-panel{right:10px;top:auto;bottom:88px;width:calc(100vw - 20px);max-height:min(70svh,620px);padding:19px;border-radius:21px;transform:translateY(14px) scale(.98);transform-origin:bottom right}
   .assistant-panel.is-open{transform:translateY(0) scale(1)}
   .assistant-scrim{background:rgba(2,12,26,.19)}
